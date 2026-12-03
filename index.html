@@ -2,9 +2,16 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5RPQN38J');</script>
+  <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>開院記念キャンペーン | ANSWER CLINIC GINZA</title>
-  <meta name="description" content="ANSWER CLINIC GINZA 2026.12.15 GRAND OPEN。ほうれい線への人工真皮モニター価格149,000円。外科手術すべて50%OFF。無料カウンセリング受付中。">
+  <meta name="description" content="ANSWER CLINIC GINZA 2026.12.15 GRAND OPEN。ほうれい線への貴族手術(人工真皮)モニター価格149,000円。外科 最大50%OFF。無料カウンセリング受付中。">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -52,24 +59,6 @@
       object-fit: contain;
     }
 
-    /* ===== ドット ===== */
-    .dots {
-      position: fixed;
-      bottom: 72px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 6px;
-      z-index: 50;
-    }
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.35);
-      transition: background 0.2s;
-    }
-    .dot.active { background: #fff; }
 
     /* ===== 固定CTA ===== */
     .fixed-cta {
@@ -91,42 +80,50 @@
       object-fit: cover;
       display: block;
     }
+    @media (min-width: 600px) {
+      .fixed-cta { background: #f0ece7; }
+      .fixed-cta img { object-fit: contain; }
+    }
   </style>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5RPQN38J" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
 
   <div class="carousel" id="carousel">
     <div class="slide">
-      <img src="assets/01_cover.png" alt="ANSWER CLINIC GINZA 2026.12.15 GRAND OPEN ほうれい線に、答えを。人工真皮149,000円 外科手術50%OFF">
+      <img src="assets/01_cover.png" alt="ANSWER CLINIC GINZA 2026.12.15 GRAND OPEN ほうれい線に、答えを。貴族手術(人工真皮)149,000円 外科 最大50%OFF">
     </div>
     <div class="slide">
-      <img src="assets/05_treatment_v2.png" alt="開院記念キャンペーン 人工真皮149,000円 外科手術ALL50%OFF ザーフ33,000円 HIFU33,000円" loading="lazy">
+      <img src="assets/05_treatment_v2.png" alt="開院記念キャンペーン 貴族手術(人工真皮)149,000円 外科 最大50%OFF ザーフ33,000円 HIFU33,000円" loading="lazy">
     </div>
     <div class="slide">
       <img src="assets/06_doctor_v2.png" alt="院長紹介 木之下 哲彦 外科的な知見で、ほうれい線に本質的な答えを。" loading="lazy">
     </div>
   </div>
 
-  <div class="dots" id="dots">
-    <div class="dot active"></div>
-    <div class="dot"></div>
-    <div class="dot"></div>
-  </div>
 
   <div class="fixed-cta">
-    <a href="https://reservation.medical-force.com/c/22001f6560e44926a5db608697d08388" target="_blank" rel="noreferrer" aria-label="カウンセリング予約はこちら">
+    <a href="https://reservation.medical-force.com/c/22001f6560e44926a5db608697d08388?utm_source=Instagram&amp;utm_medium=social&amp;utm_term=link_in_bio" target="_blank" rel="noreferrer" aria-label="カウンセリング予約はこちら">
       <img src="assets/04_fixed_cta.png" alt="カウンセリング予約はこちら">
     </a>
   </div>
 
-  <script>
-    const carousel = document.getElementById('carousel');
-    const dots = document.querySelectorAll('.dot');
 
-    carousel.addEventListener('scroll', () => {
-      const index = Math.round(carousel.scrollLeft / carousel.clientWidth);
-      dots.forEach((d, i) => d.classList.toggle('active', i === index));
-    }, { passive: true });
+  <script>
+    // 予約ボタンの計測パラメータ: 流入URLに utm_ が付いていればそれを引き継ぎ、無ければ既定値のまま
+    (function () {
+      var a = document.querySelector('.fixed-cta a');
+      if (!a) return;
+      var inc = new URLSearchParams(location.search), found = [];
+      inc.forEach(function (v, k) { if (k.indexOf('utm_') === 0) found.push([k, v]); });
+      if (!found.length) return;
+      var u = new URL(a.href);
+      ['utm_source', 'utm_medium', 'utm_term'].forEach(function (k) { u.searchParams.delete(k); });
+      found.forEach(function (p) { u.searchParams.set(p[0], p[1]); });
+      a.href = u.toString();
+    })();
   </script>
 
 </body>
