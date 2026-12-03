@@ -84,6 +84,26 @@
       .fixed-cta { background: #f0ece7; }
       .fixed-cta img { object-fit: contain; }
     }
+    /* ===== PC(マウス操作)用の左右ボタン ===== */
+    .nav { display: none; }
+    @media (hover: hover) and (pointer: fine) {
+      .carousel { scroll-behavior: smooth; }
+      .nav {
+        display: flex; align-items: center; justify-content: center;
+        position: fixed; top: calc(50% - 32px); transform: translateY(-50%);
+        width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.5);
+        background: rgba(0,0,0,0.45); color: #fff; font-size: 22px; line-height: 1;
+        cursor: pointer; z-index: 60; padding: 0;
+      }
+      .nav:hover { background: rgba(0,0,0,0.7); }
+      .nav[disabled] { opacity: 0.25; cursor: default; }
+      .nav.prev { left: calc(50% - 340px); }
+      .nav.next { right: calc(50% - 340px); }
+    }
+    @media (hover: hover) and (pointer: fine) and (max-width: 720px) {
+      .nav.prev { left: 12px; }
+      .nav.next { right: 12px; }
+    }
   </style>
 </head>
 <body>
@@ -104,6 +124,9 @@
   </div>
 
 
+  <button class="nav prev" type="button" aria-label="前のページ">&#8249;</button>
+  <button class="nav next" type="button" aria-label="次のページ">&#8250;</button>
+
   <div class="fixed-cta">
     <a href="https://reservation.medical-force.com/c/22001f6560e44926a5db608697d08388?utm_source=Instagram&amp;utm_medium=social&amp;utm_term=link_in_bio" target="_blank" rel="noreferrer" aria-label="カウンセリング予約はこちら">
       <img src="assets/04_fixed_cta.png" alt="カウンセリング予約はこちら">
@@ -123,6 +146,33 @@
       ['utm_source', 'utm_medium', 'utm_term'].forEach(function (k) { u.searchParams.delete(k); });
       found.forEach(function (p) { u.searchParams.set(p[0], p[1]); });
       a.href = u.toString();
+    })();
+  </script>
+
+  <script>
+    // PC: 左右ボタン・矢印キー・マウスホイールでページ送り
+    (function () {
+      var c = document.getElementById('carousel');
+      var prev = document.querySelector('.nav.prev'), next = document.querySelector('.nav.next');
+      var n = c.children.length, lock = false;
+      function idx() { return Math.round(c.scrollLeft / c.clientWidth); }
+      function go(i) { i = Math.max(0, Math.min(n - 1, i)); c.scrollTo({ left: i * c.clientWidth }); }
+      function sync() { var i = idx(); prev.disabled = i <= 0; next.disabled = i >= n - 1; }
+      prev.addEventListener('click', function () { go(idx() - 1); });
+      next.addEventListener('click', function () { go(idx() + 1); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') go(idx() + 1);
+        if (e.key === 'ArrowLeft') go(idx() - 1);
+      });
+      c.addEventListener('wheel', function (e) {
+        if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return; // 横スクロール(トラックパッド)はそのまま
+        e.preventDefault();
+        if (lock || Math.abs(e.deltaY) < 8) return;
+        lock = true; go(idx() + (e.deltaY > 0 ? 1 : -1));
+        setTimeout(function () { lock = false; }, 500);
+      }, { passive: false });
+      c.addEventListener('scroll', sync, { passive: true });
+      sync();
     })();
   </script>
 
