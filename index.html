@@ -84,22 +84,28 @@
       .fixed-cta { background: #f0ece7; }
       .fixed-cta img { object-fit: contain; }
     }
-    /* ===== PC(マウス操作)用の左右ボタン ===== */
-    .nav { display: none; }
+    /* ===== 左右ボタン(PC・スマホ共通) ===== */
+    .carousel { scroll-behavior: smooth; }
+    .nav {
+      display: flex; align-items: center; justify-content: center;
+      position: fixed; top: calc(50% - 32px); transform: translateY(-50%);
+      width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.5);
+      background: rgba(0,0,0,0.45); color: #fff; font-size: 22px; line-height: 1;
+      cursor: pointer; z-index: 60; padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nav[disabled] { opacity: 0.25; cursor: default; }
+    /* 画像の実際の幅(高さ基準の2:3)から位置を出す: 余白があれば画像の外側、無ければ画面の端 */
+    .nav.prev { left: max(8px, calc(50% - min(100vw, (100vh - 64px) * 2 / 3) / 2 - 64px)); }
+    .nav.next { right: max(8px, calc(50% - min(100vw, (100vh - 64px) * 2 / 3) / 2 - 64px)); }
     @media (hover: hover) and (pointer: fine) {
-      .carousel { scroll-behavior: smooth; }
-      .nav {
-        display: flex; align-items: center; justify-content: center;
-        position: fixed; top: calc(50% - 32px); transform: translateY(-50%);
-        width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.5);
-        background: rgba(0,0,0,0.45); color: #fff; font-size: 22px; line-height: 1;
-        cursor: pointer; z-index: 60; padding: 0;
-      }
       .nav:hover { background: rgba(0,0,0,0.7); }
-      .nav[disabled] { opacity: 0.25; cursor: default; }
-      /* 画像の実際の幅(高さ基準の2:3)から位置を出す: 余白があれば画像の外側、無ければ画面の端 */
-      .nav.prev { left: max(8px, calc(50% - min(100vw, (100vh - 64px) * 2 / 3) / 2 - 64px)); }
-      .nav.next { right: max(8px, calc(50% - min(100vw, (100vh - 64px) * 2 / 3) / 2 - 64px)); }
+    }
+    /* スマホ: 画像に重なるので小さく薄く */
+    @media (max-width: 600px) {
+      .nav { width: 34px; height: 34px; font-size: 18px; background: rgba(0,0,0,0.3); border-color: rgba(255,255,255,0.4); }
+      .nav.prev { left: 6px; }
+      .nav.next { right: 6px; }
     }
   </style>
 </head>
@@ -147,7 +153,7 @@
   </script>
 
   <script>
-    // PC: 左右ボタン・矢印キー・マウスホイールでページ送り
+    // 左右ボタン・矢印キー・マウスホイールでページ送り
     (function () {
       var c = document.getElementById('carousel');
       var prev = document.querySelector('.nav.prev'), next = document.querySelector('.nav.next');
