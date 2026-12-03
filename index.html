@@ -60,30 +60,36 @@
     }
 
 
-    /* ===== 固定CTA ===== */
+    /* ===== 固定CTA(金色のボタン) ===== */
     .fixed-cta {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 64px;
-      z-index: 100;
+      position: fixed; bottom: 0; left: 0; right: 0; height: 64px; z-index: 100;
+      background: #111; padding: 7px 12px;
+      display: flex; justify-content: center;
     }
     .fixed-cta a {
-      display: block;
-      width: 100%;
-      height: 100%;
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      width: 100%; max-width: 560px; height: 100%;
+      border-radius: 6px; text-decoration: none; color: #1c1712;
+      background: linear-gradient(180deg, #f6e3c8 0%, #e3bb8c 55%, #cf9f6c 100%);
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.35) inset, 0 2px 10px rgba(227,187,140,0.45);
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
     }
-    .fixed-cta img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .fixed-cta .en { font-size: 10px; letter-spacing: 0.18em; line-height: 1; opacity: 0.75; }
+    .fixed-cta .ja { font-size: 19px; font-weight: 700; letter-spacing: 0.06em; line-height: 1.2; margin-top: 4px; }
+    .fixed-cta a::after {
+      content: ""; position: absolute; right: 20px; top: 50%;
+      width: 9px; height: 9px; border-top: 2px solid #1c1712; border-right: 2px solid #1c1712;
+      transform: translateY(-50%) rotate(45deg);
     }
-    @media (min-width: 600px) {
-      .fixed-cta { background: #f0ece7; }
-      .fixed-cta img { object-fit: contain; }
+    /* 数秒おきに光が横切る */
+    .fixed-cta a::before {
+      content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%;
+      background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.65) 50%, rgba(255,255,255,0) 100%);
+      animation: cta-shine 3.6s ease-in-out infinite;
     }
+    @keyframes cta-shine { 0%, 60% { left: -40%; } 100% { left: 120%; } }
+    @media (prefers-reduced-motion: reduce) { .fixed-cta a::before { animation: none; display: none; } }
     /* ===== 左右ボタン(PC・スマホ共通) ===== */
     .carousel { scroll-behavior: smooth; }
     .nav {
@@ -132,7 +138,8 @@
 
   <div class="fixed-cta">
     <a href="https://reservation.medical-force.com/c/22001f6560e44926a5db608697d08388?utm_source=Instagram&amp;utm_medium=social&amp;utm_term=link_in_bio" target="_blank" rel="noreferrer" aria-label="カウンセリング予約はこちら">
-      <img src="assets/04_fixed_cta.png" alt="カウンセリング予約はこちら">
+      <span class="en">WEB RESERVATION</span>
+      <span class="ja">カウンセリング予約はこちら</span>
     </a>
   </div>
 
