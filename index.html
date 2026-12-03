@@ -9,25 +9,33 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
+      width: 100%;
       height: 100%;
-      background: #111;
       overflow: hidden;
+      background: #111;
     }
 
-    /* ===== カルーセル ===== */
+    /* ===== カルーセル：画面全体を占有 ===== */
     .carousel {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 64px; /* 固定CTAの高さ */
       display: flex;
-      width: 100%;
-      height: calc(100vh - 64px); /* 固定CTAの高さ分引く */
       overflow-x: scroll;
+      overflow-y: hidden;
       scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
     .carousel::-webkit-scrollbar { display: none; }
 
+    /* ===== 各スライド：一画面ぴったり ===== */
     .slide {
-      flex: 0 0 100%;
+      flex: 0 0 100vw;
+      width: 100vw;
+      height: 100%;
       scroll-snap-align: start;
       display: flex;
       align-items: center;
@@ -36,10 +44,12 @@
     }
 
     .slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
       display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
     }
 
     /* ===== ドット ===== */
