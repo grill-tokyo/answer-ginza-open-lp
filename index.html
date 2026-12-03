@@ -97,12 +97,9 @@
       }
       .nav:hover { background: rgba(0,0,0,0.7); }
       .nav[disabled] { opacity: 0.25; cursor: default; }
-      .nav.prev { left: calc(50% - 340px); }
-      .nav.next { right: calc(50% - 340px); }
-    }
-    @media (hover: hover) and (pointer: fine) and (max-width: 720px) {
-      .nav.prev { left: 12px; }
-      .nav.next { right: 12px; }
+      /* 画像の実際の幅(高さ基準の2:3)から位置を出す: 余白があれば画像の外側、無ければ画面の端 */
+      .nav.prev { left: max(8px, calc(50% - min(100vw, (100vh - 64px) * 2 / 3) / 2 - 64px)); }
+      .nav.next { right: max(8px, calc(50% - min(100vw, (100vh - 64px) * 2 / 3) / 2 - 64px)); }
     }
   </style>
 </head>
